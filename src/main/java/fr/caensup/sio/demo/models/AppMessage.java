@@ -13,6 +13,10 @@ public class AppMessage {
         this.color = color;
     }
 
+    public AppMessage() {
+        this("Titre...","description...","info","blue");
+    }
+
     public String getTitle() {
         return title;
     }

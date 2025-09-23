@@ -4,6 +4,14 @@
     <i class="ui plus icon"></i>
     Créer un message
 </a>
+<h2>Messages</h2>
+<ul>
+{{#messages}}
+<li>{{title}}</li>
+{{/messages}}
 
-
+{{^messages}}
+<div class="ui message">Aucun message</div>
+{{/messages}}
+</ul>
 {{ > /includes/footer }}
