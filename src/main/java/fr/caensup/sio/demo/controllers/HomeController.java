@@ -2,13 +2,14 @@ package fr.caensup.sio.demo.controllers;
 
 import fr.caensup.sio.demo.models.AppMessage;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.view.RedirectView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 @SessionAttributes("messages")
@@ -33,7 +34,8 @@ public class HomeController {
 
     @GetMapping("/create")
     public ModelAndView _createForm(){
-        ModelAndView mv=new ModelAndView("home/create");
+        ModelAndView mv=new ModelAndView("home/formMessage");
+        mv.addObject("action","/create");
         mv.addObject("title","Création de message");
         mv.addObject("btnValidateCaption","Créer le message");
         mv.addObject("msg",new AppMessage());
@@ -42,10 +44,30 @@ public class HomeController {
 
     @PostMapping("/create")
     public RedirectView postMessage(@ModelAttribute AppMessage message,
-                                    @SessionAttribute("messages") List<AppMessage> messages
+                                    @SessionAttribute("messages") List<AppMessage> messages,
+                                    RedirectAttributes attributes
                                     ){
         messages.add(message);
+        attributes.addFlashAttribute("toast",message);
         return new RedirectView("/");
+    }
+
+    private AppMessage getMessageByCode(int code, List<AppMessage> messages){
+        Optional<AppMessage> opt=messages.stream().filter(it->it.getCode()==code).findFirst();
+        return opt.orElse(null);
+    }
+
+    @GetMapping("/update/{messageIndex}")
+    public ModelAndView updateForm(
+            @PathVariable int messageIndex,
+            @SessionAttribute("messages") List<AppMessage> messages
+            ){
+        ModelAndView mv=new ModelAndView("home/formMessage");
+        mv.addObject("action","/update/"+messageIndex);
+        mv.addObject("title","Modification de message");
+        mv.addObject("btnValidateCaption","Modifier le message");
+        mv.addObject("msg",getMessageByCode(messageIndex,messages));
+        return mv;
     }
 
     @GetMapping("/test/{title}/{icon}/{color}")

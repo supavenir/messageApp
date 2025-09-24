@@ -1,12 +1,14 @@
 package fr.caensup.sio.demo.models;
 
 public class AppMessage {
+    private int code;
     private String title;
     private String description;
     private String icon;
     private String color;
 
     public AppMessage(String title, String description, String icon, String color) {
+        this.code=hashCode();
         this.title = title;
         this.description = description;
         this.icon = icon;
@@ -16,6 +18,7 @@ public class AppMessage {
     public AppMessage() {
         this("Titre...","description...","info","blue");
     }
+
 
     public String getTitle() {
         return title;
@@ -37,6 +40,10 @@ public class AppMessage {
         return icon;
     }
 
+    public int getCode() {
+        return code;
+    }
+
     public void setIcon(String icon) {
         this.icon = icon;
     }
@@ -48,4 +55,5 @@ public class AppMessage {
     public void setColor(String color) {
         this.color = color;
     }
+
 }
